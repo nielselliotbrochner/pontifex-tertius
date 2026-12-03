@@ -37,7 +37,7 @@ function Login() {
   );
 }
 
-const NAV: [string, string, string[]][] = [['personer', 'Personer', ['personer', 'person', 'person-ny']], ['virksomheder', 'Virksomheder', ['virksomheder', 'virksomhed', 'virksomhed-ny']], ['aktiviteter', 'Aktiviteter', ['aktiviteter', 'aktivitet', 'aktivitet-ny']], ['opfoelgning', 'Opfølgning', ['opfoelgning']], ['netvaerk', 'Netværk', ['netvaerk']], ['rating', 'Rating', ['rating']], ['oprydning', 'Oprydning', ['oprydning']], ['admin', 'Admin', ['admin']], ['eksport', 'Eksport', ['eksport']]];
+const NAV: [string, string, string[]][] = [['personer', 'Personer', ['personer', 'person', 'person-ny']], ['virksomheder', 'Virksomheder', ['virksomheder', 'virksomhed', 'virksomhed-ny']], ['aktiviteter', 'Aktiviteter', ['aktiviteter', 'aktivitet', 'aktivitet-ny']], ['opfoelgning', 'Opfølgning', ['opfoelgning']], ['netvaerk', 'Netværk', ['netvaerk']], ['rating', 'Rating', ['rating']], ['oprydning', 'Oprydning', ['oprydning']], ['eksport', 'Eksport', ['eksport']], ['admin', 'Admin', ['admin']]];
 
 export default function App() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
