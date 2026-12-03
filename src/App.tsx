@@ -14,6 +14,7 @@ import Admin from './pages/Admin';
 import Followups from './pages/Followups';
 import Network from './pages/Network';
 import Rating from './pages/Rating';
+import Eksport from './pages/Eksport';
 
 function Login() {
   const [email, setEmail] = useState(''); const [pw, setPw] = useState(''); const [msg, setMsg] = useState<string | null>(null);
@@ -36,7 +37,7 @@ function Login() {
   );
 }
 
-const NAV: [string, string, string[]][] = [['personer', 'Personer', ['personer', 'person', 'person-ny']], ['virksomheder', 'Virksomheder', ['virksomheder', 'virksomhed', 'virksomhed-ny']], ['aktiviteter', 'Aktiviteter', ['aktiviteter', 'aktivitet', 'aktivitet-ny']], ['opfoelgning', 'Opfølgning', ['opfoelgning']], ['netvaerk', 'Netværk', ['netvaerk']], ['rating', 'Rating', ['rating']], ['oprydning', 'Oprydning', ['oprydning']], ['admin', 'Admin', ['admin']]];
+const NAV: [string, string, string[]][] = [['personer', 'Personer', ['personer', 'person', 'person-ny']], ['virksomheder', 'Virksomheder', ['virksomheder', 'virksomhed', 'virksomhed-ny']], ['aktiviteter', 'Aktiviteter', ['aktiviteter', 'aktivitet', 'aktivitet-ny']], ['opfoelgning', 'Opfølgning', ['opfoelgning']], ['netvaerk', 'Netværk', ['netvaerk']], ['rating', 'Rating', ['rating']], ['oprydning', 'Oprydning', ['oprydning']], ['admin', 'Admin', ['admin']], ['eksport', 'Eksport', ['eksport']]];
 
 export default function App() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
@@ -72,6 +73,7 @@ export default function App() {
     case 'netvaerk': page = <Network />; break;
     case 'rating': page = <Rating />; break;
     case 'admin': page = <Admin />; break;
+    case 'eksport': page = <Eksport />; break;
     case 'oprydning': page = <Cleanup />; break;
     default: page = <Persons />;
   }
