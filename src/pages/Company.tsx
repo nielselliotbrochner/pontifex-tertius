@@ -5,6 +5,7 @@ import { go } from '../lib/nav';
 import { Link, Err, Field, fullName } from '../lib/ui';
 import { useLookups } from '../lib/lookups';
 import { CompanyPick, findCompany, useCompanyOpts } from '../lib/CompanyPick';
+import CompanyFiles from './CompanyFiles';
 
 type NameRow = { id: string; name: string; valid_from: string | null; valid_to: string | null };
 type Co = { id: string; name: string; cvr: string | null; website: string | null; address: string | null; postal_code: string | null; city: string | null; type_id: string | null; sector_id: string | null };
@@ -62,7 +63,9 @@ export default function Company({ id }: { id: string | null }) {
   }
   async function del() {
     if (!id || !confirm('Slet virksomheden?')) return;
+    const fl = await supabase.from('company_file').select('path').eq('company_id', id);
     const x = await supabase.from('company').delete().eq('id', id);
+    if (!x.error && fl.data?.length) await supabase.storage.from('company-files').remove(fl.data.map((f: { path: string }) => f.path));
     if (x.error) setMsg(x.error.message.includes('violates') ? 'Virksomheden har tilknyttede personer. Fjern dem først.' : x.error.message); else go('virksomheder');
   }
 
@@ -118,6 +121,7 @@ export default function Company({ id }: { id: string | null }) {
           {id && <Branches cid={id} />}
           {id && <Names cid={id} names={data.names} onChange={reload} />}
           {id && <RatingNote cid={id} />}
+          {id && <CompanyFiles cid={id} />}
         </>
       )}
       {id && (
